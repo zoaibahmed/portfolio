@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Zohaib Ahmed — portfolio.
-  TO CONFIRM BEFORE SHARING: set CONTACT.email / CONTACT.whatsapp in the script at the bottom.
+  Contact details live in CONTACT (email / WhatsApp) in the script at the bottom.
   Project screenshots are loaded from the earlier portfolio (alex-portfolios.netlify.app/media/). Copy them into /media here
   and change SHOT_BASE in the script if that site is ever taken down.
 -->
@@ -636,7 +636,7 @@ footer{background:var(--ink);color:var(--bone);padding:clamp(60px,7vw,100px) var
 <script>
 (function(){
 'use strict';
-var CONTACT={email:'',whatsapp:''}; // e.g. email:'you@example.com', whatsapp:'923001234567' (country code, no +)
+var CONTACT={email:'zoaibahmedd@gmail.com',whatsapp:'19177359169',waLabel:'+1 (917) 735-9169'}; // whatsapp: digits with country code, no +
 var SHOT_BASE='https://alex-portfolios.netlify.app/media/';
 // Screen recordings from the earlier portfolio, played on hover (desktop only). '' = no recording.
 // Off for now: the current files (35-50 MB, not web-optimised) take too long to start. To enable, re-encode short clips with
@@ -773,7 +773,7 @@ function whenSeen(el,fn){if(!('IntersectionObserver' in window)){fn();return;}va
 (function(){var m=document.getElementById('ctMail'),w=document.getElementById('ctWa'),mag=document.getElementById('mag'),cp=document.getElementById('copyMail');
  if(CONTACT.email){m.textContent=CONTACT.email;m.href='mailto:'+CONTACT.email;mag.href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('New project enquiry');}
  else{mag.href='#pf';cp.hidden=true;}
- if(CONTACT.whatsapp){w.textContent='+'+CONTACT.whatsapp.replace(/^(\d{2})(\d{3})(\d+)/,'$1 $2 $3');w.href='https://wa.me/'+CONTACT.whatsapp;}else{w.removeAttribute('href');}
+ if(CONTACT.whatsapp){w.textContent=CONTACT.waLabel||('+'+CONTACT.whatsapp);w.href='https://wa.me/'+CONTACT.whatsapp;}else{w.removeAttribute('href');}
  cp.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(CONTACT.email).then(function(){cp.textContent='Copied ✓';setTimeout(function(){cp.textContent='Copy email';},1800);});};})();
 
 // ---------- clock (Karachi)
